@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="header">
+                <h1>Advanced Calculator</h1>
+            </div>
+            
+            <div class="display-section">
+                <div class="display">
+                    <input type="text" id="display" readonly value="0">
+                </div>
+                <div class="operation-display" id="operation-display"></div>
+            </div>
+            
+            <div class="buttons">
+                <!-- First Row -->
+                <button class="btn btn-function" onclick="clearAll()">AC</button>
+                <button class="btn btn-function" onclick="clearEntry()">CE</button>
+                <button class="btn btn-function" onclick="deleteLast()">⌫</button>
+                <button class="btn btn-operator" onclick="setOperation('divide')">÷</button>
+                
+                <!-- Second Row -->
+                <button class="btn btn-number" onclick="appendNumber('7')">7</button>
+                <button class="btn btn-number" onclick="appendNumber('8')">8</button>
+                <button class="btn btn-number" onclick="appendNumber('9')">9</button>
+                <button class="btn btn-operator" onclick="setOperation('multiply')">×</button>
+                
+                <!-- Third Row -->
+                <button class="btn btn-number" onclick="appendNumber('4')">4</button>
+                <button class="btn btn-number" onclick="appendNumber('5')">5</button>
+                <button class="btn btn-number" onclick="appendNumber('6')">6</button>
+                <button class="btn btn-operator" onclick="setOperation('subtract')">−</button>
+                
+                <!-- Fourth Row -->
+                <button class="btn btn-number" onclick="appendNumber('1')">1</button>
+                <button class="btn btn-number" onclick="appendNumber('2')">2</button>
+                <button class="btn btn-number" onclick="appendNumber('3')">3</button>
+                <button class="btn btn-operator" onclick="setOperation('add')">+</button>
+                
+                <!-- Fifth Row -->
+                <button class="btn btn-special" onclick="setOperation('percentage')">%</button>
+                <button class="btn btn-number" onclick="appendNumber('0')">0</button>
+                <button class="btn btn-special" onclick="appendDecimal()">.</button>
+                <button class="btn btn-equals" onclick="calculate()">=</button>
+                
+                <!-- Sixth Row - Advanced Operations -->
+                <button class="btn btn-advanced" onclick="setOperation('power')">x^y</button>
+                <button class="btn btn-advanced" onclick="setOperation('sqrt')">√</button>
+                <button class="btn btn-advanced" onclick="toggleSign()">±</button>
+                <button class="btn btn-advanced" onclick="showHistory()">📋</button>
+            </div>
+            
+            <div class="error-message" id="error-message"></div>
+        </div>
+        
+        <!-- History Modal -->
+        <div id="history-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeHistory()">&times;</span>
+                <h2>Calculation History</h2>
+                <div id="history-list">
+                    <p>No calculations yet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+</body>
+</html> 
